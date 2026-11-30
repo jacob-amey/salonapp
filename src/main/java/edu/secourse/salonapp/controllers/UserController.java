@@ -1,28 +1,32 @@
 package edu.secourse.salonapp.controllers;
 
-
 import java.util.Scanner;
 
 import edu.secourse.salonapp.services.UserService;
 
 /**
  * Handles console interaction for user management.
- * Validates input format only, business rules live in UserService.
-*/
+ * Validates input format only; business rules live in UserService.
+ */
 public class UserController {
 
     private final UserService service;
     private final Scanner scanner;
 
+    /**
+     * Creates a controller that uses the given service and console input.
+     *
+     * @param userService the service that holds user business rules and data
+     * @param scanner the scanner used to read the admin's input
+     */
     public UserController(UserService userService, Scanner scanner){
         this.service = userService;
         this.scanner = scanner;
     }
 
-    /** 
-     * Shows the user menu until the admin chooses to go back 
-    */
-
+    /**
+     * Shows the user menu until the admin chooses to go back.
+     */
     public void run(){
         boolean running = true;
         while(running){
@@ -41,12 +45,15 @@ public class UserController {
         }
     }
 
+    /**
+     * Asks for the name, email, password, and role of a new user, then asks the service to create it.
+     */
     public void createUser() {
         String name = readRequired("Name: ");
         String email = readEmail("Email: ");
         String password = readRequired("Password: ");
         String role = readRole("Role (admin/customer/stylist): ");
-        
+
         boolean existingUser = service.checkUser(email, role);
 
         if(existingUser){
@@ -61,6 +68,10 @@ public class UserController {
         }
     }
 
+    /**
+     * Asks for an existing user's ID, then lets the admin update one or all of that user's details.
+     * The menu repeats after each change and ends when the admin chooses 0.
+     */
     public void updateUser() {
         String id = readRequired("User ID to update: ");
         boolean existingUser = service.checkUserById(id);
@@ -121,6 +132,9 @@ public class UserController {
         }
     }
 
+    /**
+     * Asks for an existing user's ID and asks the service to remove that user.
+     */
     public void removeUser() {
         String id = readRequired("User ID to remove: ");
         boolean existingUser = service.checkUserById(id);
@@ -136,11 +150,23 @@ public class UserController {
         }
     }
 
+    /**
+     * Prints a prompt and reads one trimmed line of input.
+     *
+     * @param prompt the text shown before reading
+     * @return the trimmed line the admin typed
+     */
     private String readLine(String prompt){
         System.out.print(prompt);
         return scanner.nextLine().trim();
     }
 
+    /**
+     * Reads a line and re-prompts until the admin enters a non-blank value.
+     *
+     * @param prompt the text shown before reading
+     * @return a non-blank line of input
+     */
     private String readRequired(String prompt){
         String input;
         do {
@@ -151,10 +177,16 @@ public class UserController {
         return input;
     }
 
+    /**
+     * Reads an email and re-prompts until the text contains an @ sign.
+     *
+     * @param prompt the text shown before reading
+     * @return the email text, which contains an @ sign
+     */
     private String readEmail(String prompt){
         String email = readLine(prompt);
         boolean validEmail = email.contains("@");
-        while (!validEmail) { 
+        while (!validEmail) {
             System.out.println("Invalid Email. Please enter it again.");
             email = readLine(prompt);
             validEmail = email.contains("@");
@@ -163,10 +195,16 @@ public class UserController {
         return email;
     }
 
+    /**
+     * Reads a role and re-prompts until it is admin, customer, or stylist, ignoring case.
+     *
+     * @param prompt the text shown before reading
+     * @return the role in lowercase
+     */
     private String readRole(String prompt){
         String role = readLine(prompt);
         boolean validRole = role.equalsIgnoreCase("admin") || role.equalsIgnoreCase("customer") || role.equalsIgnoreCase("stylist");
-        while (!validRole) { 
+        while (!validRole) {
             System.out.println("Invalid Role. Please enter it again.");
             role = readLine(prompt);
             validRole = role.equalsIgnoreCase("admin") || role.equalsIgnoreCase("customer") || role.equalsIgnoreCase("stylist");
@@ -175,6 +213,11 @@ public class UserController {
         return role.toLowerCase();
     }
 
+    /**
+     * Prints a success or failure message after an update attempt.
+     *
+     * @param updated true if the service applied the update
+     */
     void updateMessage(boolean updated){
         if (updated) {
             System.out.println("User details updated successfully.");
