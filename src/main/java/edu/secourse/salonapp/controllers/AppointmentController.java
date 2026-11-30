@@ -1,20 +1,32 @@
 package edu.secourse.salonapp.controllers;
 
-
 import edu.secourse.salonapp.services.AppointmentService;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
+/**
+ * Handles console interaction for appointment management.
+ * Validates input format only; scheduling and business rules live in AppointmentService.
+ */
 public class AppointmentController {
     private final AppointmentService service;
     private final Scanner scanner;
 
+    /**
+     * Creates a controller that uses the given service and console input.
+     *
+     * @param service the service that holds appointment business rules and data
+     * @param scanner the scanner used to read the admin's input
+     */
     public AppointmentController(AppointmentService service, Scanner scanner){
         this.service = service;
         this.scanner = scanner;
     }
 
+    /**
+     * Shows the appointment menu until the admin chooses to go back.
+     */
     public void run() {
         boolean running = true;
         while(running){
@@ -35,17 +47,23 @@ public class AppointmentController {
         }
     }
 
+    /**
+     * Asks for a user ID and prints every appointment that belongs to that user.
+     */
     public void listForUser() {
         String userId = readRequired("User ID: ");
         service.getAppointmentsForUser(userId).forEach(System.out::println);
     }
 
+    /**
+     * Asks for a customer, a stylist, and a date/time, then asks the service to create the appointment.
+     */
     public void createAppointment() {
         String customerId = readRequired("Customer ID: ");
         String stylistId = readRequired("Stylist ID: ");
         LocalDateTime when = readDateTime("Date/Time (yyyy-MM-dd HH:mm): ");
         String date = when.toString();
-        boolean created = service.createAppointment(customerId, stylistId,date);
+        boolean created = service.createAppointment(customerId, stylistId, date);
         if(created){
             System.out.println("The appointment was successfully created.");
         }else{
@@ -53,6 +71,9 @@ public class AppointmentController {
         }
     }
 
+    /**
+     * Asks for an existing appointment ID and asks the service to cancel that appointment.
+     */
     public void cancelAppointment() {
         String appointmentId = readID("Appointment ID: ");
         boolean cancelled = service.cancelAppointment(appointmentId);
@@ -63,6 +84,9 @@ public class AppointmentController {
         }
     }
 
+    /**
+     * Asks for an existing appointment ID and a new date/time, then asks the service to modify the appointment.
+     */
     public void modifyAppointment() {
         String appointmentId = readID("Appointment ID: ");
         LocalDateTime when = readDateTime("New date/time (yyyy-MM-dd HH:mm): ");
@@ -75,6 +99,12 @@ public class AppointmentController {
         }
     }
 
+    /**
+     * Reads an appointment ID and re-prompts until the service confirms it exists.
+     *
+     * @param prompt the text shown before reading the ID
+     * @return an ID that the service recognizes
+     */
     private String readID(String prompt){
         String id = readRequired(prompt);
         boolean validID = service.checkByAppointmentId(id);
@@ -86,14 +116,26 @@ public class AppointmentController {
         return id;
     }
 
+    /**
+     * Prints a prompt and reads one trimmed line of input.
+     *
+     * @param prompt the text shown before reading
+     * @return the trimmed line the admin typed
+     */
     private String readLine(String prompt){
         System.out.print(prompt);
         return scanner.nextLine().trim();
     }
 
+    /**
+     * Reads a line and re-prompts until the admin enters a non-blank value.
+     *
+     * @param prompt the text shown before reading
+     * @return a non-blank line of input
+     */
     private String readRequired(String prompt){
         String value;
-        do { 
+        do {
             value = readLine(prompt);
             if(value.isEmpty()) System.out.println("This field is required.");
         } while (value.isEmpty());
@@ -101,8 +143,14 @@ public class AppointmentController {
         return value;
     }
 
+    /**
+     * Reads a date and time in the form yyyy-MM-dd HH:mm and re-prompts until it parses.
+     *
+     * @param prompt the text shown before reading
+     * @return the parsed date and time
+     */
     private LocalDateTime readDateTime(String prompt){
-        while (true) { 
+        while (true) {
             String text = readLine(prompt);
 
             try {
