@@ -75,7 +75,10 @@ public class AppointmentController {
      * Asks for an existing appointment ID and asks the service to cancel that appointment.
      */
     public void cancelAppointment() {
-        String appointmentId = readID("Appointment ID: ");
+        String appointmentId = readID("Appointment ID (0 to go back): ");
+        if (appointmentId.equals("0")) {
+            return;
+        }
         boolean cancelled = service.cancelAppointment(appointmentId);
         if(cancelled){
             System.out.println("The appointment was successfully cancelled.");
@@ -88,7 +91,10 @@ public class AppointmentController {
      * Asks for an existing appointment ID and a new date/time, then asks the service to modify the appointment.
      */
     public void modifyAppointment() {
-        String appointmentId = readID("Appointment ID: ");
+        String appointmentId = readID("Appointment ID (0 to go back): ");
+        if (appointmentId.equals("0")) {
+            return;
+        }
         LocalDateTime when = readDateTime("New date/time (yyyy-MM-dd HH:mm): ");
         String date = when.toString();
         boolean modify = service.modifyAppointment(appointmentId, date);
@@ -100,16 +106,16 @@ public class AppointmentController {
     }
 
     /**
-     * Reads an appointment ID and re-prompts until the service confirms it exists.
+     * Reads an active appointment ID, or accepts 0 to go back.
      *
      * @param prompt the text shown before reading the ID
-     * @return an ID that the service recognizes
+     * @return an active appointment ID or 0
      */
     private String readID(String prompt){
         String id = readRequired(prompt);
         boolean validID = service.checkByAppointmentId(id);
-        while(!validID){
-            System.out.println("Invalid ID. Please enter it again.");
+        while(!validID && !id.equals("0")){
+            System.out.println("Invalid or cancelled appointment ID. Please try again.");
             id = readRequired(prompt);
             validID = service.checkByAppointmentId(id);
         }
