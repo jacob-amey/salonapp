@@ -16,26 +16,31 @@ public class UserService {
     }
 
     // READ: Getting a user by ID
-    public User getUser(int userId) {
+    public User getUser(String userId) {
 
         for (User user : users) {
-            if (user.getUserId() == userId) {
+            if (userID != null && userID.equals(user.getID())) {
                 return user;
             }
         }
 
         return null;
     }
+    // READ: Getting all users
+    public List<User> getAllUsers() {
+        return new ArrayList<>(users);
+    }
+
 
     // UPDATE: Updating a user
-    public void updateUser(int userId, User updatedUser) {
+    public void updateUser(String userId, User updatedUser) {
 
         for (User user : users) {
-            if (user.getUserId() == userId) {
+            if (userId != null && userId.equals(user.getId())) {
 
-                int index = users.indexOf(user);
-
-                users.set(index, updatedUser);
+                user.setName(updatedUser.getName());
+                user.setEmail(updatedUser.getEmail());
+                user.setPhoneNumber(updatedUser.getPhoneNumber());
 
                 return;
             }
@@ -43,10 +48,10 @@ public class UserService {
     }
 
     // DELETE: Removing a user
-    public void deleteUser(int userId) {
+    public void deleteUser(String userId) {
 
         for (User user : users) {
-            if (user.getUserId() == userId) {
+            if (userId != null && userId.equals(user.getId())) {
 
                 users.remove(user);
 

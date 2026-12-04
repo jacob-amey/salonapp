@@ -16,11 +16,15 @@ public class AppointmentService {
     }
 
     // READ: Getting appointments for a user
-    public List<Appointment> getAppointments(int userId) {
+    public List<Appointment> getAppointments(Customer customer) {
         List<Appointment> userAppointments = new ArrayList<>();
 
         for (Appointment appointment : appointments) {
-            if (appointment.getCustomerId() == userId) {
+
+            if (appointment.getCustomer() != null &&
+                    userId != null &&
+                    userId.equals(appointment.getCustomer().getId())) {
+
                 userAppointments.add(appointment);
             }
         }
@@ -32,11 +36,11 @@ public class AppointmentService {
     public void updateAppointment(int appointmentId, Appointment updatedAppointment) {
 
         for (Appointment appointment : appointments) {
-            if (appointment.getAppointmentId() == appointmentId) {
+            if (appointment.getId() == appointmentId) {
 
-                int index = appointments.indexOf(appointment);
+                appointment.setDate(updatedAppontment.getDate());
 
-                appointments.set(index, updatedAppointment);
+                appointments.setStylist(updatedAppointment.getStylist());
 
                 return;
             }
@@ -49,7 +53,7 @@ public class AppointmentService {
         for (Appointment appointment : appointments) {
             if (appointment.getAppointmentId() == appointmentId) {
 
-                appointments.remove(appointment);
+                appointments.cancel(appointment);
 
                 return;
             }
