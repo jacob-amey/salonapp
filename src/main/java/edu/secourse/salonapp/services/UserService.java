@@ -1,12 +1,12 @@
 package edu.secourse.salonapp.services;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import edu.secourse.salonapp.models.Admin;
 import edu.secourse.salonapp.models.Customer;
 import edu.secourse.salonapp.models.Stylist;
 import edu.secourse.salonapp.models.User;
-
-import java.util.ArrayList;
-import java.util.List;
 
 /** Manages the in-memory list of salon users. */
 public class UserService {
@@ -20,9 +20,9 @@ public class UserService {
         users.add(user);
     }
 
-    public User createUser(String name, String email, String phone, String role) {
+    public boolean createUser(String name, String email, String phone, String role) {
         if (checkUser(email, role)) {
-            return null;
+            return false;
         }
         User user = switch (role) {
             case "customer" -> new Customer(name, email, phone);
@@ -31,7 +31,7 @@ public class UserService {
             default -> throw new IllegalArgumentException("Invalid role.");
         };
         createUser(user);
-        return user;
+        return true;
     }
 
     public boolean checkUser(String email, String role) {

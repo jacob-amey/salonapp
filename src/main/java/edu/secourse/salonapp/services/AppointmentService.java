@@ -1,11 +1,11 @@
 package edu.secourse.salonapp.services;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import edu.secourse.salonapp.models.Appointment;
 import edu.secourse.salonapp.models.Customer;
 import edu.secourse.salonapp.models.Stylist;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class AppointmentService {
 

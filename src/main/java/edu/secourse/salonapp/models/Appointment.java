@@ -1,23 +1,36 @@
 package edu.secourse.salonapp.models;
 
-// this holds all the info for one appointment
+/**
+ * Represents a salon appointment linking a {@link Customer} and a {@link Stylist}
+ * at a scheduled date and time.
+ */
 public class Appointment {
 
 	// declares all the variables needed
 
-	// the appointment's id
+	/** The unique identifier for the appointment. */
 	private int id;
 
+	/** The customer who booked the appointment. */
 	private Customer customer;
+
+	/** The stylist assigned to the appointment. */
 	private Stylist stylist;
 
-	// the appointment date
+	/** The scheduled date and time of the appointment (expected in ISO-8601 format with 'T'). */
 	private String date;
 
-	// the appointment cancellation var
+	/** Indicates whether the appointment has been cancelled. */
 	private boolean cancelled;
 
-	// makes a new appointment with the given info
+	/**
+	 * Constructs a new active {@code Appointment} with the specified details.
+	 *
+	 * @param id       the unique identifier for the appointment
+	 * @param customer the {@link Customer} booking the appointment
+	 * @param stylist  the {@link Stylist} assigned to the appointment
+	 * @param date     the scheduled date and time string (e.g., {@code "2026-05-10T14:30"})
+	 */
 	public Appointment(int id, Customer customer, Stylist stylist, String date) {
 
 		// takes info passed into constructor + stores it in appointment's variables
@@ -31,47 +44,86 @@ public class Appointment {
 	}
 
 	// getter methods to allow other classes to retrieve info
-	// gets the appointment id
+
+	/**
+	 * Returns the unique identifier of this appointment.
+	 *
+	 * @return the appointment ID
+	 */
 	public int getId() {
 		return id;
 	}
 
-	// gets the customer
+	/**
+	 * Returns the customer associated with this appointment.
+	 *
+	 * @return the {@link Customer}
+	 */
 	public Customer getCustomer() {
 		return customer;
 	}
 
-	// gets the stylist
+	/**
+	 * Returns the stylist assigned to this appointment.
+	 *
+	 * @return the {@link Stylist}
+	 */
 	public Stylist getStylist() {
 		return stylist;
 	}
 
-	// gets the date
+	/**
+	 * Returns the scheduled date and time of this appointment.
+	 *
+	 * @return the date string
+	 */
 	public String getDate() {
 		return date;
 	}
 
-	// checks if its cancelled
+	/**
+	 * Checks whether this appointment has been cancelled.
+	 *
+	 * @return {@code true} if the appointment is cancelled; {@code false} otherwise
+	 */
 	public boolean isCancelled() {
 		return cancelled;
 	}
 
 	// setter methods that allow classes to change aspects of the appointment
-	// changes the appointment date
+
+	/**
+	 * Updates the scheduled date and time of this appointment.
+	 *
+	 * @param date the new date and time string
+	 */
 	public void setDate(String date) {
 		this.date = date;
 	}
 
-	// changes the stylist
+	/**
+	 * Reassigns this appointment to a different stylist.
+	 *
+	 * @param stylist the new {@link Stylist}
+	 */
 	public void setStylist(Stylist stylist) {
 		this.stylist = stylist;
 	}
 
-	// regular method just to cancel the appointment
+	/**
+	 * Marks this appointment as cancelled.
+	 */
 	public void cancel() {
 		cancelled = true;
 	}
 
+	/**
+	 * Returns a formatted summary string of the appointment details, including
+	 * ID, date/time (with {@code 'T'} replaced by a space), customer name, stylist name,
+	 * and current status ({@code Active} or {@code Cancelled}).
+	 *
+	 * @return a pipe-delimited string representation of this appointment
+	 */
 	@Override
 	public String toString() {
 		return "#" + id + " | " + date.replace('T', ' ') + " | "

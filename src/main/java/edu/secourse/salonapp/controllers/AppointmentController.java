@@ -1,9 +1,10 @@
 package edu.secourse.salonapp.controllers;
 
-import edu.secourse.salonapp.services.AppointmentService;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeParseException;
 import java.util.Scanner;
+
+import edu.secourse.salonapp.services.AppointmentService;
 
 /**
  * Handles console interaction for appointment management.
