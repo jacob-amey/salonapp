@@ -1,120 +1,77 @@
 package edu.secourse.salonapp.models;
 
-/**
- * Holds all the information for a single appointment.
- */
+// this holds all the info for one appointment
 public class Appointment {
 
-	/** The appointment's ID. */
+	// declares all the variables needed
+
+	// the appointment's id
 	private int id;
 
-	/** The customer associated with the appointment. */
 	private Customer customer;
-
-	/** The stylist assigned to the appointment. */
 	private Stylist stylist;
 
-	/** The appointment date. */
+	// the appointment date
 	private String date;
 
-	/** The cancellation status of the appointment. */
+	// the appointment cancellation var
 	private boolean cancelled;
 
-	/**
-	 * Creates a new appointment with the given information.
-	 *
-	 * @param id the appointment ID
-	 * @param customer the customer making the appointment
-	 * @param stylist the stylist assigned to the appointment
-	 * @param date the appointment date
-	 */
+	// makes a new appointment with the given info
 	public Appointment(int id, Customer customer, Stylist stylist, String date) {
 
-		// Stores the information passed into the constructor
+		// takes info passed into constructor + stores it in appointment's variables
 		this.id = id;
 		this.customer = customer;
 		this.stylist = stylist;
 		this.date = date;
 
-		// Every appointment starts as active
+		// every appointment starts out not cancelled yet
 		this.cancelled = false;
 	}
 
-	/**
-	 * Gets the appointment ID.
-	 *
-	 * @return the appointment ID
-	 */
+	// getter methods to allow other classes to retrieve info
+	// gets the appointment id
 	public int getId() {
 		return id;
 	}
 
-	/**
-	 * Gets the customer.
-	 *
-	 * @return the appointment's customer
-	 */
+	// gets the customer
 	public Customer getCustomer() {
 		return customer;
 	}
 
-	/**
-	 * Gets the stylist.
-	 *
-	 * @return the appointment's stylist
-	 */
+	// gets the stylist
 	public Stylist getStylist() {
 		return stylist;
 	}
 
-	/**
-	 * Gets the appointment date.
-	 *
-	 * @return the appointment date
-	 */
+	// gets the date
 	public String getDate() {
 		return date;
 	}
 
-	/**
-	 * Checks if the appointment is cancelled.
-	 *
-	 * @return true if cancelled, false otherwise
-	 */
+	// checks if its cancelled
 	public boolean isCancelled() {
 		return cancelled;
 	}
 
-	/**
-	 * Changes the appointment date.
-	 *
-	 * @param date the new appointment date
-	 */
+	// setter methods that allow classes to change aspects of the appointment
+	// changes the appointment date
 	public void setDate(String date) {
 		this.date = date;
 	}
 
-	/**
-	 * Changes the stylist assigned to the appointment.
-	 *
-	 * @param stylist the new stylist
-	 */
+	// changes the stylist
 	public void setStylist(Stylist stylist) {
 		this.stylist = stylist;
 	}
 
-	/**
-	 * Cancels the appointment by setting its cancellation status to true.
-	 */
+	// regular method just to cancel the appointment
 	public void cancel() {
 		cancelled = true;
 	}
 
-	/**
-	 * Returns a formatted string containing the appointment information.
-	 *
-	 * @return the appointment ID, date, customer, stylist, and status
-	 */
 	@Override
 	public String toString() {
 		return "#" + id + " | " + date.replace('T', ' ') + " | "

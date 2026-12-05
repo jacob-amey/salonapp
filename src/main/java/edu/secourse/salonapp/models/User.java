@@ -42,7 +42,7 @@ public class User {
         this(name, email, phoneNumber);
         this.id = requireNonBlank(id, "User ID");
     }
-
+    
     /**
      * Validates that a string value is neither null nor blank and returns its trimmed form.
      *
