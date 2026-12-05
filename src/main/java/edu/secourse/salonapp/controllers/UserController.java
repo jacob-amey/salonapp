@@ -2,6 +2,7 @@ package edu.secourse.salonapp.controllers;
 
 import java.util.Scanner;
 
+import edu.secourse.salonapp.models.User;
 import edu.secourse.salonapp.services.UserService;
 
 /**
@@ -46,25 +47,20 @@ public class UserController {
     }
 
     /**
-     * Asks for the name, email, password, and role of a new user, then asks the service to create it.
+     * Asks for the name, email, phone, and role of a new user, then asks the service to create it.
      */
     public void createUser() {
         String name = readRequired("Name: ");
         String email = readEmail("Email: ");
-        String password = readRequired("Password: ");
+        String phone = readRequired("Phone: ");
         String role = readRole("Role (admin/customer/stylist): ");
 
-        boolean existingUser = service.checkUser(email, role);
-
-        if(existingUser){
-            System.out.println("User with this email and role already exists.");
+        boolean created = service.createUser(name, email, phone, role);
+        
+        if (created) {
+            System.out.println("User created successfully.");
         } else {
-            boolean userCreated = service.createUser(name, email, password, role);
-            if (userCreated) {
-                System.out.println("User created successfully.");
-            } else {
-                System.out.println("Failed to create user.");
-            }
+            System.out.println("A user with this email and role already exists.");
         }
     }
 
@@ -79,9 +75,8 @@ public class UserController {
             while(true){
                 System.out.println("1. Update name: ");
                 System.out.println("2. Update email: ");
-                System.out.println("3. Update password: ");
-                System.out.println("4. Update role: ");
-                System.out.println("5. Update all details: ");
+                System.out.println("3. Update phone: ");
+                System.out.println("4. Update all details: ");
                 System.out.println("0. Exit");
                 String choice = readLine("Choose an option: ");
                 switch (choice){
@@ -98,14 +93,8 @@ public class UserController {
                     }
 
                     case "3" -> {
-                        String password = readRequired("New password: ");
-                        boolean updated = service.updateUserPassword(id, password);
-                        updateMessage(updated);
-                    }
-
-                    case "4" -> {
-                        String role = readRole("New role (admin/customer/stylist): ");
-                        boolean updated = service.updateUserRole(id, role);
+                        String phone = readRequired("New phone: ");
+                        boolean updated = service.updateUserPhone(id, phone);
                         updateMessage(updated);
                     }
 
@@ -114,12 +103,12 @@ public class UserController {
                         return;
                     }
 
-                    case "5" -> {
+                    case "4" -> {
                         String name = readRequired("New name: ");
                         String email = readEmail("New email: ");
-                        String password = readRequired("New password: ");
-                        String role = readRole("New role (admin/customer/stylist): ");
-                        boolean updated = service.updateUserDetails(id, name, email, password, role);
+                        String phone = readRequired("New phone: ");
+                        User newUser = new User(name, email, phone);
+                        boolean updated = service.updateUser(id, newUser);
                         updateMessage(updated);
                     }
 
@@ -139,7 +128,7 @@ public class UserController {
         String id = readRequired("User ID to remove: ");
         boolean existingUser = service.checkUserById(id);
         if(existingUser){
-            boolean  removed = service.removeUser(id);
+            boolean  removed = service.deleteUser(id);
             if (removed) {
                 System.out.println("User removed successfully.");
             } else {
