@@ -49,6 +49,10 @@ public class UserService {
     }
 
     // READ: Getting a user by ID
+    /** {@return a snapshot of the current user list} */
+    public List<User> getUsers() {
+        return List.copyOf(users);
+    }
     public User getUser(String userId) {
 
         for (User user : users) {

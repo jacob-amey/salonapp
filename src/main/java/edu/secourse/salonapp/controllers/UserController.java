@@ -4,6 +4,7 @@ import java.util.Scanner;
 
 import edu.secourse.salonapp.models.User;
 import edu.secourse.salonapp.services.UserService;
+import java.util.List;
 
 /**
  * Handles console interaction for user management.
@@ -35,17 +36,30 @@ public class UserController {
             System.out.println("1. Create user");
             System.out.println("2. Update user details");
             System.out.println("3. Remove user");
+            System.out.println("4. List users");
             System.out.println("0. Back to main menu");
             switch(readLine("Choose an option: ")){
                 case "1" -> createUser();
                 case "2" -> updateUser();
                 case "3" -> removeUser();
+                case "4" -> listUsers();
                 case "0" -> running = false;
                 default -> System.out.println("Invalid option. Please try again.");
             }
         }
     }
+    /** Shows the ID, name, and role of each user. */
+    private void listUsers() {
+        List<User> users = service.getUsers();
+        if (users.isEmpty()) {
+            System.out.println("No users found.");
+            return;
+        }
 
+        for (User user : users) {
+            System.out.println(user.getId() + " | " + user.getName() + " | " + user.getRole());
+        }
+    }
     /**
      * Asks for the name, email, phone, and role of a new user, then asks the service to create it.
      */
