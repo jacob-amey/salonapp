@@ -6,6 +6,9 @@ import java.util.Scanner;
 
 import edu.secourse.salonapp.services.AppointmentService;
 
+import java.util.List;
+import edu.secourse.salonapp.models.Appointment;
+
 /**
  * Handles console interaction for appointment management.
  * Validates input format only; scheduling and business rules live in AppointmentService.
@@ -36,12 +39,14 @@ public class AppointmentController {
             System.out.println("2. Create appointment");
             System.out.println("3. Cancel appointment");
             System.out.println("4. Modify appointment");
+            System.out.println("5. List all appointments");
             System.out.println("0. Back");
             switch (readLine("Choose an option: ")){
                 case "1" -> listForUser();
                 case "2" -> createAppointment();
                 case "3" -> cancelAppointment();
                 case "4" -> modifyAppointment();
+                case "5" -> listAllAppointments();
                 case "0" -> running = false;
                 default -> System.out.println("Invalid option.");
             }
@@ -56,6 +61,18 @@ public class AppointmentController {
         service.getAppointmentsForUser(userId).forEach(System.out::println);
     }
 
+    /** Shows all appointments, including cancelled ones. */
+    private void listAllAppointments() {
+        List<Appointment> appointments = service.getAppointments();
+        if (appointments.isEmpty()) {
+            System.out.println("No appointments found.");
+            return;
+        }
+
+        for (Appointment appointment : appointments) {
+            System.out.println(appointment);
+        }
+    }
     /**
      * Asks for a customer, a stylist, and a date/time, then asks the service to create the appointment.
      */

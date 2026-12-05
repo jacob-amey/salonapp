@@ -44,6 +44,10 @@ public class AppointmentService {
 
         return userAppointments;
     }
+    /** {@return a snapshot of all appointments, including cancelled ones} */
+    public List<Appointment> getAppointments() {
+        return List.copyOf(appointments);
+    }
 
     public boolean checkByAppointmentId(String id) {
         return findActiveAppointment(id) != null;
